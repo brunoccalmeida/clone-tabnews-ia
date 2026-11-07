@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  background: #fff7f5;
+  color: #4a2c2a;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+h1 {
+  margin: 0 0 0.5em;
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  letter-spacing: 0.08em;
+}
+
+p {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  line-height: 1.5;
+}
+
+.heart {
+  margin-top: 0.75em;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: #d6455d;
+}
