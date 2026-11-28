@@ -22,3 +22,4 @@
 ## Convenções
 
 - Idioma do projeto e das mensagens de commit: português (pt-BR)
+- Todo commit passa pelo hook de pre-commit (Husky + lint-staged), que roda ESLint e Prettier nos arquivos em stage. Se ele bloquear o commit, corrija o problema em vez de usar `--no-verify`.
