@@ -15,6 +15,9 @@
 - `npm run dev`: inicia o servidor de desenvolvimento
 - `npm run build`: gera o build de produção
 - `npm run start`: roda o build de produção
+- `npm run lint`: roda o ESLint em todo o projeto
+- `npm run format`: formata todo o projeto com o Prettier
+- `npm run format:check`: confere a formatação sem alterar arquivos
 
 ## Convenções
 

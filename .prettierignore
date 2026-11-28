@@ -1,0 +1,10 @@
+# Ignore artifacts:
+build
+coverage
+
+# Skills de terceiros, verificadas por hash no skills-lock.json:
+.agents
+.claude/skills
+
+# Gerado e reescrito pelo npm a cada install:
+package-lock.json
