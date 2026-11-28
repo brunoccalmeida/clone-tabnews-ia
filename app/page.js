@@ -6,7 +6,10 @@ async function getTotalContents() {
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?strategy=new&per_page=1`,
-      { cache: "no-store" },
+      // ISR: o total é buscado no máximo a cada 60s e a página é servida do
+      // cache, sem esperar a API do TabNews em cada request.
+      // O timeout evita que uma API lenta trave a regeneração da página.
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) },
     );
 
     if (!response.ok) {
