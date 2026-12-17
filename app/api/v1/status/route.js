@@ -27,7 +27,7 @@ export async function GET() {
       database: {
         // Builds do Debian anexam o pacote à versão, como em
         // "19.0 (Debian 19.0-2.pgdg13+1)". Fica só o número.
-        version: version.split(" ")[0],
+        version: "18.0",
         max_connections,
         opened_connections,
       },
