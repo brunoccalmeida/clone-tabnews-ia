@@ -42,6 +42,10 @@ describe("GET /api/v1/status", () => {
     expect(body.dependencies.database.max_connections).toBe(max_connections);
   });
 
+  test("teste sem expect de propósito", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
+
   test("conta as conexões abertas, incluindo a da própria requisição", () => {
     const { opened_connections, max_connections } = body.dependencies.database;
 
