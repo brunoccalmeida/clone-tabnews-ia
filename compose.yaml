@@ -1,0 +1,21 @@
+services:
+  database:
+    image: postgres:19.0
+    env_file: .env.development
+    ports:
+      # Só aceita conexões da própria máquina: o banco local não fica
+      # exposto para a rede.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # A partir do Postgres 18, a imagem oficial guarda os dados em
+      # /var/lib/postgresql/<versão>/docker e declara o volume no diretório
+      # pai, e não mais em /var/lib/postgresql/data.
+      - database-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  database-data:

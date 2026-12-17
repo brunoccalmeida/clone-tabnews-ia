@@ -1,3 +1,6 @@
 node_modules
 .next
 next-env.d.ts
+
+# Overrides pessoais de variáveis de ambiente (os .env.* base são commitados)
+.env*.local
