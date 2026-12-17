@@ -4,20 +4,18 @@ export async function GET() {
   const updatedAt = new Date().toISOString();
 
   // Uma consulta só: abre uma única conexão, e a contagem de conexões abertas
-  // inclui a própria conexão desta requisição.
-  const result = await database.query({
-    text: `
-      SELECT
-        current_setting('server_version') AS version,
-        current_setting('max_connections')::int AS max_connections,
-        (
-          SELECT count(*)::int
-          FROM pg_stat_activity
-          WHERE datname = $1
-        ) AS opened_connections
-    `,
-    values: [process.env.POSTGRES_DB],
-  });
+  // inclui a própria conexão desta requisição. current_database() funciona
+  // tanto com as credenciais POSTGRES_* quanto com a DATABASE_URL.
+  const result = await database.query(`
+    SELECT
+      current_setting('server_version') AS version,
+      current_setting('max_connections')::int AS max_connections,
+      (
+        SELECT count(*)::int
+        FROM pg_stat_activity
+        WHERE datname = current_database()
+      ) AS opened_connections
+  `);
 
   const { version, max_connections, opened_connections } = result.rows[0];
 
